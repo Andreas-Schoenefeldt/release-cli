@@ -116,7 +116,9 @@ export default async function release(options = {}) {
     run(`git tag -a ${newVersion} -m "${message}"`, cwd);
     run(`git push origin ${newVersion}`, cwd);
 
-    if (!noMerge) {
+    if (noMerge) {
+        run('git push', cwd);
+    } else {
         console.log(`\n> Merging ${main} back into ${dev}`);
         run(`git checkout ${dev}`, cwd);
         run(`git pull origin ${dev}`, cwd);
