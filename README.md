@@ -1,9 +1,19 @@
 # release-cli
-Small CLI Helper to easily make semver tags in git
+Small CLI Helper to easily make semver tags in git and also merge develop into main branches in the process.
+
+## Installation
+
+Either as dev dependency in the project:
+
+`npm i --save-dev easy-release-cli`
+
+or globally:
+
+`npm i -g easy-release-cli`
 
 ## Usage
 
-From teh command line: `npx release --help` to print all the options.
+From the command line: `npx release --help` to print all the options.
 
 For advanced options create any js script, like a gulp file:
 
@@ -21,4 +31,12 @@ gulp.task('release', () =>
     })
 );
 
+```
+
+## Local Dev
+
+To have this repo available in npm during development, run this once in the package root:
+
+```bash
+npm link
 ```
